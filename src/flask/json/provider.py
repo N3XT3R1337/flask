@@ -112,7 +112,7 @@ def _default(o: t.Any) -> t.Any:
     if isinstance(o, (decimal.Decimal, uuid.UUID)):
         return str(o)
 
-    if dataclasses and dataclasses.is_dataclass(o):
+    if dataclasses.is_dataclass(o):
         return dataclasses.asdict(o)  # type: ignore[arg-type]
 
     if hasattr(o, "__html__"):

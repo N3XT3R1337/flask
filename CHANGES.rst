@@ -3,6 +3,9 @@ Version 3.2.0
 
 Unreleased
 
+-   Catch ``BadPayload`` in addition to ``BadSignature`` when loading
+    session cookies, so that corrupted payloads result in a new empty
+    session instead of a 500 error.
 -   Drop support for Python 3.9. :pr:`5730`
 -   Remove previously deprecated code: ``__version__``. :pr:`5648`
 -   ``RequestContext`` has merged with ``AppContext``. ``RequestContext`` is now

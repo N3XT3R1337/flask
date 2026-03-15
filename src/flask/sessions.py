@@ -7,7 +7,7 @@ from collections.abc import MutableMapping
 from datetime import datetime
 from datetime import timezone
 
-from itsdangerous import BadSignature
+from itsdangerous import BadData
 from itsdangerous import URLSafeTimedSerializer
 from werkzeug.datastructures import CallbackDict
 
@@ -331,7 +331,7 @@ class SecureCookieSessionInterface(SessionInterface):
         try:
             data = s.loads(val, max_age=max_age)
             return self.session_class(data)
-        except BadSignature:
+        except BadData:
             return self.session_class()
 
     def save_session(
